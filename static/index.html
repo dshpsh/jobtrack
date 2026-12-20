@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jobtrack</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="toolbar">
+    <h1 class="logo">jobtrack</h1>
+    <input type="search" id="f-q" placeholder="Поиск: позиция, компания">
+    <select id="f-location"><option value="">Все локации</option></select>
+    <label class="check"><input type="checkbox" id="f-remote"> только remote</label>
+    <input type="number" id="f-salary" placeholder="€/мес от" min="0" step="1000">
+    <select id="f-source"><option value="">Все источники</option></select>
+    <select id="f-fit">
+      <option value="">Любое соответствие</option>
+      <option value="strong">🟢 сильное</option>
+      <option value="maybe">🟡 возможное</option>
+    </select>
+    <label class="check"><input type="checkbox" id="f-closed" checked> показывать закрытые</label>
+    <span class="spacer"></span>
+    <button id="btn-metrics">📊 Метрики</button>
+    <button id="btn-add">+ Вакансия</button>
+    <button id="btn-dump" class="primary">
+      <span class="spinner" id="dump-spinner" hidden></span>Обновить сейчас
+    </button>
+    <button id="btn-dump-errors" hidden>⚠ Ошибки</button>
+  </header>
+
+  <main id="board" class="board"></main>
+
+  <div class="modal-backdrop" id="card-modal" hidden>
+    <div class="modal">
+      <button class="modal-close" data-close>&times;</button>
+      <h2 id="m-position"></h2>
+      <p class="modal-sub">
+        <span id="m-company"></span>
+        <span id="m-location" class="badge"></span>
+        <span id="m-salary" class="salary"></span>
+      </p>
+      <p id="m-salary-raw" class="salary-raw" hidden></p>
+      <p class="modal-meta">
+        <span id="m-source" class="badge badge-source"></span>
+        <span id="m-fit" class="badge badge-fit" hidden></span>
+        <span id="m-posted"></span>
+        <a id="m-url" href="#" target="_blank" rel="noopener noreferrer">открыть в источнике ↗</a>
+      </p>
+      <pre id="m-description" class="description"></pre>
+      <label class="note-label" for="m-note">Заметка</label>
+      <textarea id="m-note" rows="3" placeholder="Контакты, впечатления, дедлайны..."></textarea>
+      <div class="modal-actions">
+        <select id="m-status"></select>
+        <button id="m-save" class="primary">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="manual-modal" hidden>
+    <div class="modal">
+      <button class="modal-close" data-close>&times;</button>
+      <h2>Добавить вакансию вручную</h2>
+      <label for="manual-url">Ссылка</label>
+      <input type="url" id="manual-url" placeholder="https://example.com/jobs/123">
+      <label for="manual-text">Текст вакансии</label>
+      <textarea id="manual-text" rows="8" placeholder="Позиция, компания, локация, зарплата, описание..."></textarea>
+      <label for="manual-fit">Соответствие</label>
+      <div class="modal-actions">
+        <select id="manual-fit">
+          <option value="">не оценено</option>
+          <option value="strong">🟢 сильное</option>
+          <option value="maybe">🟡 возможное</option>
+        </select>
+        <button id="manual-save" class="primary">Добавить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="metrics-modal" hidden>
+    <div class="modal">
+      <button class="modal-close" data-close>&times;</button>
+      <h2>📊 Метрики</h2>
+      <p id="metrics-new7d" class="metrics-highlight"></p>
+      <h3 class="metrics-title">Воронка</h3>
+      <div id="metrics-funnel" class="funnel"></div>
+      <h3 class="metrics-title">Распределение по статусам</h3>
+      <div id="metrics-statuses" class="metrics-list"></div>
+      <h3 class="metrics-title">Среднее время в статусе</h3>
+      <div id="metrics-avg-days" class="metrics-list"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="errors-modal" hidden>
+    <div class="modal">
+      <button class="modal-close" data-close>&times;</button>
+      <h2>Ошибки последнего дампа</h2>
+      <div id="errors-list" class="errors-list"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="/static/vendor/Sortable.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

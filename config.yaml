@@ -1,0 +1,16 @@
+schedule:
+  cron: "0 9 * * *"
+telegram:
+  channels: ["@careerstation_pm", "@jobs_product_managers", "@zarubezhom_jobs", "@JobOfferInside"]
+  lookback_days: 7
+  keywords: ["product manager", "продакт", "продукт-менеджер", "product owner", "CPO", "PM", "head of product", "chief product officer", "product lead"]
+sources:
+  telegram: true
+  linkedin: false
+  manual: true
+currency:
+  rates_to_eur:
+    EUR: 1.0
+    USD: 0.92
+    RUB: 0.0098
+    GBP: 1.17
