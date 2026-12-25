@@ -70,7 +70,7 @@ def test_salary_found_after_funding_line():
 
 
 def test_no_remote_phrase_is_not_remote():
-    assert parse_location("Алматы, офис, удаленки нет!") == "Алматы"
+    assert parse_location("Алматы, офис, удаленки нет!") == "Almaty"
 
 
 @pytest.mark.parametrize(

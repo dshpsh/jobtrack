@@ -27,12 +27,12 @@ class TelegramAdapter(SourceAdapter):
                 cfg.session_path,
             )
             return FetchResult(
-                error_messages=["Нет сессии Telegram — запусти scripts/tg_login_qr.py"],
+                error_messages=["No Telegram session. Run scripts/tg_login_qr.py"],
             )
         if not cfg.api_id or not cfg.api_hash:
             logger.warning("TG_API_ID/TG_API_HASH are not set; skipping telegram source.")
             return FetchResult(
-                error_messages=["Не заданы TG_API_ID/TG_API_HASH в .env"],
+                error_messages=["TG_API_ID/TG_API_HASH are not set in .env"],
             )
 
         from telethon import TelegramClient
@@ -62,7 +62,7 @@ class TelegramAdapter(SourceAdapter):
                         )
                 except FloodWaitError as exc:
                     error_messages.append(
-                        f"FloodWait на {channel}: Telegram просит подождать {exc.seconds} c"
+                        f"FloodWait on {channel}: Telegram asks to wait {exc.seconds} s"
                     )
                     wait = min(exc.seconds, FLOOD_WAIT_CAP_SECONDS)
                     logger.warning("FloodWait on %s: sleeping %ss", channel, wait)

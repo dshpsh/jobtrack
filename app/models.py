@@ -15,13 +15,13 @@ class Status(StrEnum):
 
 
 STATUS_LABELS: dict[Status, str] = {
-    Status.NEW: "Входящие",
-    Status.INTERESTED: "Подходит",
-    Status.APPLIED: "Отклик отправлен",
-    Status.INTERVIEW: "Собеседование",
-    Status.OFFER: "Оффер",
-    Status.CLOSED: "Закрыта",
-    Status.NOT_INTERESTED: "Не подходит",
+    Status.NEW: "Inbox",
+    Status.INTERESTED: "Interested",
+    Status.APPLIED: "Applied",
+    Status.INTERVIEW: "Interview",
+    Status.OFFER: "Offer",
+    Status.CLOSED: "Closed",
+    Status.NOT_INTERESTED: "Not interested",
 }
 
 COLUMN_ORDER: list[Status] = [
@@ -37,8 +37,8 @@ COLUMN_ORDER: list[Status] = [
 COLLAPSED_STATUSES: frozenset[Status] = frozenset({Status.CLOSED, Status.NOT_INTERESTED})
 
 FIT_LABELS: dict[str, str] = {
-    "strong": "Сильное соответствие",
-    "maybe": "Возможное соответствие",
+    "strong": "Strong fit",
+    "maybe": "Possible fit",
 }
 
 FIT_RANK: dict[str, int] = {"strong": 2, "maybe": 1, "": 0}

@@ -68,11 +68,11 @@ function formatSalary(card) {
   if (card.salary_eur_min || card.salary_eur_max) {
     const min = card.salary_eur_min, max = card.salary_eur_max;
     let range;
-    if (min && max && min !== max) range = `${min.toLocaleString("ru")}–${max.toLocaleString("ru")}`;
-    else if (min && max) range = min.toLocaleString("ru");
-    else if (min) range = `от ${min.toLocaleString("ru")}`;
-    else range = `до ${max.toLocaleString("ru")}`;
-    return `${range} €/мес`;
+    if (min && max && min !== max) range = `${min.toLocaleString("en-GB")}–${max.toLocaleString("en-GB")}`;
+    else if (min && max) range = min.toLocaleString("en-GB");
+    else if (min) range = `from ${min.toLocaleString("en-GB")}`;
+    else range = `up to ${max.toLocaleString("en-GB")}`;
+    return `${range} €/month`;
   }
   return card.salary_raw || "";
 }
@@ -92,7 +92,7 @@ function renderCard(card) {
   el.dataset.id = card.vacancy_id;
 
   const salary = formatSalary(card);
-  const posted = card.posted_at ? new Date(card.posted_at).toLocaleDateString("ru") : "";
+  const posted = card.posted_at ? new Date(card.posted_at).toLocaleDateString("en-GB") : "";
   el.innerHTML = `
     <div class="card-title"></div>
     <div class="card-company"></div>
@@ -103,7 +103,7 @@ function renderCard(card) {
     <div class="card-footer">
       <span class="badge badge-fit" hidden></span>
       <span class="badge badge-source"></span>
-      ${card.possible_duplicate ? '<span class="badge badge-dup" title="Совпадает компания+позиция">возможный дубль</span>' : ""}
+      ${card.possible_duplicate ? '<span class="badge badge-dup" title="Same company and position">possible duplicate</span>' : ""}
       <span class="posted">${posted}</span>
     </div>`;
   el.querySelector(".badge-source").textContent = SOURCE_SHORT[card.source] || card.source;
@@ -114,7 +114,7 @@ function renderCard(card) {
     fitEl.classList.add(`fit-${card.fit}`);
     fitEl.title = fitLabel(card.fit);
   }
-  el.querySelector(".card-title").textContent = card.position || "(без названия)";
+  el.querySelector(".card-title").textContent = card.position || "(untitled)";
   el.querySelector(".card-company").textContent = card.company || "";
   if (card.location) el.querySelector(".badge-loc").textContent = card.location;
   if (salary) {
@@ -180,7 +180,7 @@ async function onDragEnd(evt) {
   } catch (err) {
     evt.from.insertBefore(evt.item, evt.from.children[evt.oldIndex] || null);
     refreshCounts();
-    toast(`Не удалось сменить статус: ${err.message}`, true);
+    toast(`Could not change status: ${err.message}`, true);
   }
 }
 
@@ -199,7 +199,7 @@ async function loadBoard() {
     const board = await api(`/api/board?${params}`);
     renderBoard(board);
   } catch (err) {
-    toast(`Ошибка загрузки доски: ${err.message}`, true);
+    toast(`Could not load the board: ${err.message}`, true);
   }
 }
 
@@ -237,7 +237,7 @@ async function openCardModal(vacancyId) {
   try {
     const card = await api(`/api/vacancies/${vacancyId}`);
     modalVacancyId = vacancyId;
-    $("#m-position").textContent = card.position || "(без названия)";
+    $("#m-position").textContent = card.position || "(untitled)";
     $("#m-company").textContent = card.company || "";
     $("#m-location").textContent = card.location || "";
     $("#m-location").hidden = !card.location;
@@ -254,7 +254,7 @@ async function openCardModal(vacancyId) {
     } else {
       fitEl.hidden = true;
     }
-    $("#m-posted").textContent = card.posted_at ? new Date(card.posted_at).toLocaleString("ru") : "";
+    $("#m-posted").textContent = card.posted_at ? new Date(card.posted_at).toLocaleString("en-GB") : "";
     const link = $("#m-url");
     if (card.url) { link.href = card.url; link.hidden = false; } else { link.hidden = true; }
     $("#m-description").textContent = card.description || "";
@@ -273,7 +273,7 @@ async function saveCardModal() {
       body: JSON.stringify({ status: $("#m-status").value, note: $("#m-note").value }),
     });
     $("#card-modal").hidden = true;
-    toast("Сохранено");
+    toast("Saved");
     loadBoard();
   } catch (err) {
     toast(err.message, true);
@@ -283,7 +283,7 @@ async function saveCardModal() {
 async function saveManual() {
   const url = $("#manual-url").value.trim();
   const text = $("#manual-text").value.trim();
-  if (!url || !text) { toast("Нужны и ссылка, и текст", true); return; }
+  if (!url || !text) { toast("Both a link and a description are required", true); return; }
   try {
     const result = await api("/api/vacancies/manual", {
       method: "POST",
@@ -293,7 +293,7 @@ async function saveManual() {
     $("#manual-url").value = "";
     $("#manual-text").value = "";
     $("#manual-fit").value = "";
-    toast(result.created ? "Вакансия добавлена" : "Вакансия обновлена");
+    toast(result.created ? "Job added" : "Job updated");
     loadBoard();
     loadMeta();
   } catch (err) {
@@ -309,7 +309,7 @@ function statusLabel(key) {
 function renderMetricsList(container, rows) {
   container.innerHTML = "";
   if (!rows.length) {
-    container.textContent = "нет данных";
+    container.textContent = "no data";
     return;
   }
   for (const [label, value] of rows) {
@@ -328,7 +328,7 @@ function renderMetricsList(container, rows) {
 async function openMetricsModal() {
   try {
     const metrics = await api("/api/metrics");
-    $("#metrics-new7d").textContent = `Новые за 7 дней: ${metrics.new_last_7d}`;
+    $("#metrics-new7d").textContent = `New in the last 7 days: ${metrics.new_last_7d}`;
 
     const funnel = $("#metrics-funnel");
     funnel.innerHTML = "";
@@ -352,11 +352,11 @@ async function openMetricsModal() {
     );
     renderMetricsList(
       $("#metrics-avg-days"),
-      Object.entries(metrics.avg_days_in_status).map(([key, days]) => [statusLabel(key), `${days} дн.`]),
+      Object.entries(metrics.avg_days_in_status).map(([key, days]) => [statusLabel(key), `${days} d`]),
     );
     $("#metrics-modal").hidden = false;
   } catch (err) {
-    toast(`Ошибка загрузки метрик: ${err.message}`, true);
+    toast(`Could not load metrics: ${err.message}`, true);
   }
 }
 
@@ -367,7 +367,7 @@ function updateDumpErrorsIndicator(perSource) {
   const total = state.dumpErrors.reduce((sum, [, messages]) => sum + messages.length, 0);
   const btn = $("#btn-dump-errors");
   btn.hidden = total === 0;
-  if (total) btn.textContent = `⚠ Ошибки (${total})`;
+  if (total) btn.textContent = `⚠ Errors (${total})`;
   return total;
 }
 
@@ -377,7 +377,7 @@ function openErrorsModal() {
   for (const [src, messages] of state.dumpErrors) {
     const title = document.createElement("h3");
     title.className = "errors-source";
-    title.textContent = `Источник: ${src}`;
+    title.textContent = `Source: ${src}`;
     list.appendChild(title);
     const ul = document.createElement("ul");
     ul.className = "errors-messages";
@@ -416,11 +416,11 @@ function pollDumpStatus() {
         $("#dump-spinner").hidden = true;
         const errorCount = updateDumpErrorsIndicator(status.per_source);
         if (errorCount) {
-          toast("Дамп завершён с ошибками — подробности по кнопке ⚠ Ошибки", true);
+          toast("Import finished with errors. Click ⚠ Errors for details", true);
         } else {
           const parts = Object.entries(status.per_source || {})
             .map(([src, s]) => `${src}: +${s.new}`);
-          toast(parts.length ? `Дамп завершён. ${parts.join(", ")}` : "Дамп завершён");
+          toast(parts.length ? `Import finished. ${parts.join(", ")}` : "Import finished");
         }
         loadBoard();
         loadMeta();

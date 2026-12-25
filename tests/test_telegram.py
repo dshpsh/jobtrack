@@ -62,7 +62,7 @@ def test_per_channel_errors_collected(tmp_path, monkeypatch):
     result = asyncio.run(TelegramAdapter(config).fetch(since=SINCE))
 
     assert result.errors == len(result.error_messages) == 2
-    assert "FloodWait на @flooded" in result.error_messages[0]
+    assert "FloodWait on @flooded" in result.error_messages[0]
     assert result.error_messages[1].startswith("@broken: RuntimeError: boom")
     assert len(result.postings) == 1
     assert result.postings[0].url == "https://t.me/good/1"

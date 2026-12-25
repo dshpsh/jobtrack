@@ -18,56 +18,56 @@ SEED_POSTS: list[tuple[str, str, str]] = [
     (
         "manual",
         "https://example.com/jobs/pm-fintech-remote",
-        "Product Manager (платежи)\nКомпания: Облачный Кит\nLocation: Remote\n"
-        "ЗП: 3000–4200 EUR\nПлатёжные сценарии, A/B-эксперименты, метрики конверсии.",
+        "Product Manager (payments)\nCompany: Cloud Whale\nLocation: Remote\n"
+        "Salary: 3000–4200 EUR\nPayment flows, A/B tests, conversion metrics.",
     ),
     (
         "manual",
         "https://example.com/jobs/cpo-startup",
-        "CPO / Head of Product\nКомпания: Стеклянная Сова\nЛокация: Белград, relocation\n"
-        "$90k-120k/year\nПостроение продуктовой команды с нуля.",
+        "CPO / Head of Product\nCompany: Glass Owl\nLocation: Belgrade, relocation\n"
+        "$90k-120k/year\nBuilding a product team from scratch.",
     ),
     (
         "telegram",
         "jobs_demo:102",
-        "Middle Product Manager\nКомпания: Тёплый Ветер\nЛокация: удалённо\n"
-        "Вилка не указана, обсуждается по итогам собеседования.",
+        "Middle Product Manager\nCompany: Warm Wind\nLocation: Remote\n"
+        "Salary range not listed, discussed after the interview.",
     ),
     (
         "telegram",
         "jobs_demo:103",
-        "Senior PM, growth\nКомпания: Синий Маяк\nLocation: Amsterdam, hybrid\n"
-        "€70,000 per year\nGrowth-направление, воронки активации.",
+        "Senior PM, growth\nCompany: Blue Lighthouse\nLocation: Amsterdam, hybrid\n"
+        "€70,000 per year\nGrowth area, activation funnels.",
     ),
     (
         "manual",
         "https://example.com/jobs/pm-mobile",
-        "Product Manager (mobile)\nКомпания: Лунный Барсук\nЛокация: Ереван\n"
-        "до 4000 USD\nМобильное приложение, 2 млн MAU.",
+        "Product Manager (mobile)\nCompany: Moon Badger\nLocation: Yerevan\n"
+        "up to 4000 USD\nMobile app with 2 million MAU.",
     ),
     (
         "manual",
         "https://example.com/jobs/pm-data",
-        "Product Manager, Data Platform\nКомпания: Хрустальный Грот\nLocation: London\n"
-        "£ competitive, вилку не раскрывают\nData-продукты для внутренних команд.",
+        "Product Manager, Data Platform\nCompany: Crystal Grotto\nLocation: London\n"
+        "£ competitive, range not disclosed\nData products for internal teams.",
     ),
     (
         "telegram",
         "jobs_demo:105",
-        "Product Owner (логистика)\nКомпания: Быстрый Еж\nЛокация: Алматы\n"
-        "от 1 500 000 тг, оклад + бонус\nWMS и маршрутизация.",
+        "Product Owner (logistics)\nCompany: Swift Hedgehog\nLocation: Almaty\n"
+        "from 1 500 000 KZT, base + bonus\nWMS and routing.",
     ),
     (
         "manual",
         "https://example.com/jobs/pm-saas",
-        "Senior Product Manager, SaaS\nКомпания: Зелёная Миля\nLocation: Remote (EU timezones)\n"
-        "$100k/year\nB2B SaaS, PLG-мотион.",
+        "Senior Product Manager, SaaS\nCompany: Green Harbor\nLocation: Remote (EU timezones)\n"
+        "$100k/year\nB2B SaaS, PLG motion.",
     ),
     (
         "manual",
         "https://example.com/jobs/pm-health",
-        "Product Manager (healthtech)\nКомпания: Тихая Гавань\nЛокация: Тбилиси, гибрид\n"
-        "2500–3500 EUR\nТелемедицина, регуляторика.",
+        "Product Manager (healthtech)\nCompany: Quiet Bay\nLocation: Tbilisi, hybrid\n"
+        "2500–3500 EUR\nTelemedicine, regulatory work.",
     ),
 ]
 
